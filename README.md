@@ -11,7 +11,6 @@
     .box { max-width: 720px; margin: 0 auto 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     input { flex: 1; min-width: 220px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
     button { padding: 12px 20px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
     .msg { color: #b91c1c; font-size: 14px; margin-bottom: 12px; min-height: 20px; }
     .player { max-width: 720px; margin: 0 auto 20px; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; display: none; }
     iframe { width: 100%; height: 100%; border: 0; }
@@ -24,7 +23,7 @@
   <p>الصق رابط درس أو قائمة تشغيل من يوتيوب وشغّله هنا</p>
 
   <div class="box">
-    <input id="ytUrl" type="text" placeholder="https://youtube.com...">
+    <input id="ytUrl" type="text" placeholder="الصق رابط يوتيوب هنا">
     <button onclick="playVideo()">تشغيل الدرس</button>
   </div>
   <div id="msg" class="msg"></div>
@@ -46,6 +45,7 @@
       var msg = document.getElementById('msg');
       var box = document.getElementById('playerBox');
       var frame = document.getElementById('player');
+      var base = 'https://youtube-nocookie.com';
       msg.textContent = '';
 
       try {
@@ -63,10 +63,10 @@
         }
 
         if (listId && !videoId) {
-          frame.src = 'https://youtube-nocookie.com' + encodeURIComponent(listId) + '&rel=0';
+          frame.src = base + 'videoseries?list=' + encodeURIComponent(listId) + '&rel=0';
         } else if (videoId) {
           var extra = listId ? '&list=' + encodeURIComponent(listId) : '';
-          frame.src = 'https://youtube-nocookie.com' + encodeURIComponent(videoId) + '?rel=0' + extra;
+          frame.src = base + encodeURIComponent(videoId) + '?rel=0' + extra;
         } else {
           msg.textContent = 'اكتب رابط فيديو أو قائمة تشغيل يوتيوب صحيح.';
           return;
