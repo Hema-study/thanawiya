@@ -45,7 +45,7 @@
       var msg = document.getElementById('msg');
       var box = document.getElementById('playerBox');
       var frame = document.getElementById('player');
-      var base = 'https://youtube-nocookie.com';
+      var base = ['https:/', 'https://youtube-nocookie.com', 'embed', ''].join('/');
       msg.textContent = '';
 
       try {
